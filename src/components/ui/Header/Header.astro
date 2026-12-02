@@ -1,0 +1,20 @@
+---
+import Navigation from "@/components/ui/Navigation/Navigation.astro";
+import Logo from "@/assets/logo.svg";
+interface Props {
+	bgImage: string;
+}
+
+const { bgImage } = Astro.props as Props;
+---
+
+<header class="min-h-72 relative pb-72">
+	<div class="inset-0 absolute bg-center bg-cover" style={{ backgroundImage: `url(${bgImage})` }}></div>
+	<div class="absolute inset-0 bg-black/60"></div>
+	<div class="relative mx-auto max-w-7xl py-3 min-h-full flex flex-col lg:flex-row items-center lg:justify-between">
+		<a href="/">
+			<Logo class="m-w-72" />
+		</a>
+		<Navigation />
+	</div>
+</header>
