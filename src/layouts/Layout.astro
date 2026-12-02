@@ -5,10 +5,11 @@ import Footer from "@components/ui/Footer/Footer.astro";
 
 interface Props {
 	title: string;
+	subTitle?: string;
 	bgImage?: string;
 }
 
-const { title, bgImage } = Astro.props as Props;
+const { title, bgImage, subTitle } = Astro.props as Props;
 ---
 
 <!doctype html>
@@ -24,9 +25,11 @@ const { title, bgImage } = Astro.props as Props;
 		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
 	</head>
 	<body class="bg-coffee-100">
-		<Header bgImage={bgImage ?? ""} />
+		<Header bgImage={bgImage ?? ""} subTitle={subTitle ?? ""} />
 
-		<slot />
+		<main class="bg-white p-20 max-w-7xl mx-auto lg:-mt-20 relative">
+			<slot />
+		</main>
 
 		<Footer />
 	</body>
