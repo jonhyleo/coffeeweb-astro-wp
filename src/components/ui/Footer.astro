@@ -1,8 +1,28 @@
 ---
+import FooterBox from "./FooterBox.astro";
 ---
 
-<footer class="bg-coffee-900 text-white py-4">
+<footer class="bg-coffee-900 text-white py-20">
+	<div class="container mx-auto grid grid-cols-1 gap-8 mb-10 lg:grid-cols-3 lg:mb-20">
+		<FooterBox heading="Ubicación">
+			<p>Coffe, ST 39</p>
+			<p>London, UK</p>
+		</FooterBox>
+		<FooterBox heading="Reservación">
+			<p>Llamar:</p>
+			<p>
+				Tel.
+				<a href="tel:+5491112345678" class="hover:underline">
+					+54 9 11 1234 5678
+				</a>
+			</p>
+		</FooterBox>
+		<FooterBox heading="Contacto">
+			<p>Lun-Jue: 11:00 - 22:00</p>
+			<p>Vie-Sab: 9:00 - 24:00</p>
+		</FooterBox>
+	</div>
 	<div class="container mx-auto text-center">
-		<p>&copy; 2024 Coffee Shop. All rights reserved.</p>
+		<p>&copy; {new Date().getFullYear()} La Cafetería 1939. Todos los derechos reservados.</p>
 	</div>
 </footer>
