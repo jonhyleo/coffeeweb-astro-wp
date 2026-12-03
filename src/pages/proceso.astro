@@ -1,7 +1,60 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { Picture, inferRemoteSize } from "astro:assets";
+import { ProcessPageSchema } from "@/types";
+
+const pageURL = `${import.meta.env.API_URL}/pages?slug=proceso`;
+const res = await fetch(pageURL);
+const json = await res.json();
+const data = ProcessPageSchema.parse(json[0]);
+
+const {
+	title: { rendered: title },
+	content: { rendered: content },
+	acf: { subtitle, ...acfProcesses },
+	featured_images: {
+		full: { url: fullUrl },
+	},
+} = data;
+
+type ProcessKey = keyof typeof acfProcesses;
+
+const processKeys = Array.from({ length: 5 }, (_, idx) => `process_${idx + 1}` as ProcessKey);
+
+const processes = processKeys
+	.map((key) => {
+		const item = acfProcesses[key];
+		if (!item) return null;
+
+		return {
+			key,
+			title: item.title,
+			description: item.description,
+			image: item.image,
+		};
+	})
+	.filter((item): item is NonNullable<typeof item> => item !== null);
 ---
 
-<Layout title="Proceso">
-	<h2>Content goes here!</h2>
+<Layout title={title} subTitle={subtitle} bgImage={fullUrl}>
+	<div class="text-xl mt-10 lg:mt-0" set:html={content} />
+	<div class="mt-10 space-y-10">
+		{processes.map(async (proc) => {
+			const { width, height } = await inferRemoteSize(proc.image);
+
+			return (
+				<section class="group">
+					<article class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+						<div class="lg:group-even:order-2">
+							<Picture src={proc.image} alt={`Imagen de ${proc.title}`} width={width} height={height} formats={["avif", "webp"]} />
+						</div>
+						<div class="lg:group-even:order-1">
+							<h3 class="text-coffee-900 font-black text-4xl pb-10 uppercase">{proc.title}</h3>
+							<p class="text-lg">{proc.description}</p>
+						</div>
+					</article>
+				</section>
+			);
+		})}
+	</div>
 </Layout>
