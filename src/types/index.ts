@@ -41,3 +41,13 @@ export const ProcessPageSchema = BaseWPSchema.extend({
 		})
 		.catchall(processSchema),
 });
+
+export const PostSchema = BaseWPSchema.omit({
+	acf: true,
+}).extend({
+	date: z.string(),
+});
+
+export const PostsSchema = z.array(PostSchema);
+
+export type Post = ReturnType<typeof PostSchema.parse>;
