@@ -10,7 +10,8 @@ export const prerender = false;
 const { slug } = Astro.params;
 const url = `${import.meta.env.API_URL}/posts?slug=${slug}`;
 const json = await fetch(url).then((res) => res.json());
-const postData = PostSchema.parse(json[0]);
+const post = PostSchema.safeParse(json[0]);
+if (!post.success) return Astro.redirect("/404");
 
 const {
 	title: { rendered: title },
@@ -20,7 +21,7 @@ const {
 	date,
 	category_details,
 	content: { rendered: content },
-} = postData;
+} = post.data;
 ---
 
 <Layout title={title} subTitle={title} bgImage={imgUrl}>
