@@ -4,8 +4,7 @@ import { Picture } from "astro:assets";
 import { BaseWPSchema } from "@/types";
 
 const pageURL = `${import.meta.env.API_URL}/pages?slug=nosotros`;
-const res = await fetch(pageURL);
-const json = await res.json();
+const json = await fetch(pageURL).then((res) => res.json());
 const data = BaseWPSchema.parse(json[0]);
 
 const {

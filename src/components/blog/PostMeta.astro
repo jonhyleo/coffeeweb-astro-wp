@@ -1,0 +1,17 @@
+---
+import { formatDate } from "@utils/index";
+
+interface Props {
+	className?: string;
+	date: string;
+}
+
+const { className, date } = Astro.props;
+---
+
+<p class={className}>
+	Escrito el:{" "}
+	<time datetime={formatDate(date)} class="text-coffee-600">
+		{formatDate(date)}
+	</time>
+</p>
