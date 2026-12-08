@@ -15,6 +15,7 @@ const {
 		medium_large: { url: imgUrl, width, height },
 	},
 	date,
+	category_details,
 } = post;
 ---
 
@@ -29,7 +30,12 @@ const {
 				{formatDate(date)}
 			</time>
 		</p>
-		<div set:html={content} class="line-clamp-2" />
+		{category_details.map((cat) => (
+			<a href="" class="inline-block py-1 px-5 text-white bg-coffee-600 text-sm mr-2 rounded">
+				{cat.name}
+			</a>
+		))}
+		<div set:html={content} class="line-clamp-2 text-lg" />
 	</div>
 	<div>
 		<Picture src={imgUrl} alt={`Imagen de ${title}`} width={width} height={height} formats={["avif", "webp"]} class="w-full lg:w-96 h-64 object-cover rounded-2xl" />
