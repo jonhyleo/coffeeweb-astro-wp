@@ -1,0 +1,31 @@
+---
+import type { Gallery } from "@/types";
+import { Picture } from "astro:assets";
+
+interface Props {
+	gallery: Gallery[];
+}
+
+const { gallery } = Astro.props;
+---
+
+<div id="gallery" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+	{gallery.map(({ large, full }) => (
+		<a href={full.url} data-pswp-width={full.width} data-pswp-height={full.height} target="_blank">
+			<Picture src={large.url} alt="Galeria de imagenes" width={large.width} height={large.height} formats={["avif", "webp"]} />
+		</a>
+	))}
+</div>
+
+<script>
+	import PhotoSwipeLightbox from "photoswipe/lightbox";
+	import "photoswipe/style.css";
+
+	const lightbox = new PhotoSwipeLightbox({
+		gallery: "#gallery",
+		children: "a",
+		pswpModule: () => import("photoswipe"),
+	});
+
+	lightbox.init();
+</script>

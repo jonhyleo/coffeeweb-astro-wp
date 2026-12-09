@@ -1,0 +1,23 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { GalleryPageSchema } from "@/types";
+import GalleryGrid from "@components/gallery/GalleryGrid.astro";
+
+const pageURL = `${import.meta.env.API_URL}/pages?slug=galeria`;
+const json = await fetch(pageURL).then((res) => res.json());
+const data = GalleryPageSchema.parse(json[0]);
+
+const {
+	title: { rendered: title },
+	content: { rendered: content },
+	acf: { subtitle },
+	featured_images: {
+		full: { url: fullUrl },
+	},
+	gallery,
+} = data;
+---
+
+<Layout title={title} subTitle={subtitle} bgImage={fullUrl}>
+	<GalleryGrid gallery={gallery} />
+</Layout>

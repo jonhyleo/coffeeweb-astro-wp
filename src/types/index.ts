@@ -29,6 +29,15 @@ export const BaseWPSchema = z.object({
 	featured_images: featuredImagesSchema,
 });
 
+const gallerySchema = z.object({
+	large: imageSchema,
+	full: imageSchema,
+});
+
+export const GalleryPageSchema = BaseWPSchema.extend({
+	gallery: z.array(gallerySchema),
+});
+
 const processSchema = z.object({
 	title: z.string(),
 	description: z.string(),
@@ -67,3 +76,4 @@ export const PostSchema = BaseWPSchema.omit({
 export const PostsSchema = z.array(PostSchema);
 
 export type Post = ReturnType<typeof PostSchema.parse>;
+export type Gallery = ReturnType<typeof gallerySchema.parse>;
