@@ -30,8 +30,8 @@ const {
 
 		<PostMeta className="text-sm" date={date} />
 
-		{category_details.map((cat) => (
-			<PostCategories name={cat.name} />
+		{category_details.map(({ name, slug }) => (
+			<PostCategories name={name} slug={slug} />
 		))}
 
 		<div set:html={content} class="text-lg text-pretty space-y-3" />

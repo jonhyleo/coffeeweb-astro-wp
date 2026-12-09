@@ -1,0 +1,31 @@
+---
+import { CategorySchema, CategoriesSlugSchema, PostsSchema } from "@/types";
+import PostCard from "@components/blog/PostCard.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+	const url = `${import.meta.env.API_URL}/categories?_fields=slug,name`;
+	const json = await fetch(url).then((res) => res.json());
+	const categories = CategoriesSlugSchema.parse(json);
+
+	return categories.map(({ slug }) => ({
+		params: { slug: slug },
+	}));
+}
+
+const { slug } = Astro.params;
+const catURL = `${import.meta.env.API_URL}/categories?slug=${slug}`;
+const data = await fetch(catURL).then((res) => res.json());
+const category = CategorySchema.parse(data[0]);
+const { id, name } = category; // Destructuring ID from category
+const postUrl = `${import.meta.env.API_URL}/posts?categories=${id}`;
+const postRes = await fetch(postUrl).then((res) => res.json());
+const posts = PostsSchema.parse(postRes);
+const bgUrl = posts.at(-1)?.featured_images.full.url ?? ""; // Get bgURL from last post in category
+---
+
+<Layout title={`Posts en la Categoria: ${name}`} subTitle={`Posts en la Categoria: ${name}`} bgImage={bgUrl}>
+	{posts.map((post) => (
+		<PostCard post={post} />
+	))}
+</Layout>

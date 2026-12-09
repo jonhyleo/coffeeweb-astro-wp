@@ -29,8 +29,8 @@ const {
 
 		<PostMeta date={date} />
 
-		{category_details.map((cat) => (
-			<PostCategories name={cat.name} />
+		{category_details.map(({ name, slug } = cat) => (
+			<PostCategories name={name} slug={slug} />
 		))}
 
 		<div set:html={content} class="line-clamp-2 text-lg" />
