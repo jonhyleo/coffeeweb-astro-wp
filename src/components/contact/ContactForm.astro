@@ -1,0 +1,36 @@
+---
+---
+
+<div class="order-2 lg:order-1">
+	<h3 class="text-2xl text-center text-coffee-900 uppercase font-black my-5">Escribenos</h3>
+	<form method="post" class="space-y-3" novalidate>
+		<legend class="text-xl">Los campos marcados con asterisco son obligatorios, de lo contrario no podras enviar el mensaje.</legend>
+		<div class="flex flex-col space-y-3">
+			<label for="name" class="input-label">
+				Nombre:
+			</label>
+			<input id="name" type="text" name="name" placeholder="Tu Nombre (campo requerido)" class="input-field" required />
+		</div>
+
+		<div class="flex flex-col space-y-3">
+			<label for="email" class="input-label">
+				Email:
+			</label>
+			<input id="email" type="email" name="email" placeholder="Tu Email (campo requerido)" class="input-field" required />
+		</div>
+
+		<div class="flex flex-col space-y-3">
+			<label for="subject" class="input-label">
+				Asunto:
+			</label>
+			<input id="subject" type="text" name="subject" placeholder="Asunto de Mensaje (campo requerido)" class="input-field" required />
+		</div>
+		<div class="flex flex-col space-y-3">
+			<label for="message" class="input-label">
+				Contenido:
+			</label>
+			<textarea id="message" name="message" placeholder="Tu Mensaje (campo requerido)" class="input-field h-32" required></textarea>
+		</div>
+		<input type="submit" value="Enviar" class="bg-coffee-900 w-full p-3 text-white uppercase font-bold cursor-pointer hover:bg-coffee-700 text-2xl" />
+	</form>
+</div>
