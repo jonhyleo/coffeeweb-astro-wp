@@ -15,3 +15,7 @@ export function formatPrice(amount: number): string {
 		currency: "USD",
 	}).format(amount);
 }
+
+export function nullToEmptyString(any: unknown) {
+	return any ?? "";
+}
