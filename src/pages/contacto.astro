@@ -1,0 +1,27 @@
+---
+import { ContactPageSchema } from "@/types";
+import Layout from "@layouts/Layout.astro";
+import LocationMap from "@components/contact/LocationMap.astro";
+
+const pageURL = `${import.meta.env.API_URL}/pages?slug=contacto`;
+const json = await fetch(pageURL).then((res) => res.json());
+const data = ContactPageSchema.parse(json[0]);
+
+const {
+	title: { rendered: title },
+	content: { rendered: content },
+	acf: { subtitle, location },
+	featured_images: {
+		full: { url: fullUrl },
+		medium_large: { url: mlUrl, width: mlwidth, height: mlheight },
+	},
+} = data;
+---
+
+<Layout title={title} subTitle={subtitle} bgImage={fullUrl}>
+	<div class="text-xl mt-10 lg:mt-0" set:html={content} />
+	<div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
+		<div class="order-2 lg:order-1">asad</div>
+		<LocationMap location={location} />
+	</div>
+</Layout>

@@ -1,0 +1,42 @@
+---
+import type { Location } from "@/types";
+
+interface Props {
+	location: Location;
+}
+
+const {
+	location: {
+		lat,
+		lng,
+		zoom,
+		markers: [{ label }],
+	},
+} = Astro.props;
+---
+
+<div id="map" class="w-full h-96 rounded-lg z-0 order-1 lg:order-2" data-map-container data-lat={lat} data-lng={lng} data-zoom={zoom} data-label={label}></div>
+
+<script>
+	import { initMap } from "@/utils/iniMap";
+
+	function setupMaps() {
+		const mapContainer = document.getElementById("map") as HTMLDivElement | null;
+
+		// Prevent running if missing or already initialized
+		if (!mapContainer || mapContainer.dataset.initialized) return;
+
+		mapContainer.dataset.initialized = "true";
+
+		initMap({
+			containerId: mapContainer.id,
+			lat: Number(mapContainer.dataset.lat),
+			lng: Number(mapContainer.dataset.lng),
+			zoom: Number(mapContainer.dataset.zoom),
+			label: mapContainer.dataset.label,
+		});
+	}
+
+	setupMaps();
+	document.addEventListener("astro:page-load", setupMaps);
+</script>
