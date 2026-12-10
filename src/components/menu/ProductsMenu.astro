@@ -1,0 +1,16 @@
+---
+import CoffeMenu from "./CoffeMenu.astro";
+import FoodMenu from "./FoodMenu.astro";
+---
+
+<section class="bg-coffee-800 py-10 -mt-20">
+	<div class="container mx-auto bg-menu-image bg-no-repeat bg-position-[center_50px] bg-contain pt-37.5 lg:pt-62.5 pb-40">
+		<h3 class="text-white font-black text-center text-xl pb-4 uppercase">
+			Nuestro Delicioso <span class="text-4xl block">Menu</span>
+		</h3>
+	</div>
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+		<CoffeMenu />
+		<FoodMenu />
+	</div>
+</section>

@@ -40,3 +40,7 @@
 		margin-bottom: 0;
 	}
 }
+
+@utility bg-menu-image {
+	background-image: url("../assets/menu_artwork.svg");
+}

@@ -1,0 +1,28 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { Picture } from "astro:assets";
+import { BaseWPSchema } from "@/types";
+import ProductsMenu from "@components/menu/ProductsMenu.astro";
+
+const pageURL = `${import.meta.env.API_URL}/pages?slug=menu`;
+const json = await fetch(pageURL).then((res) => res.json());
+const data = BaseWPSchema.parse(json[0]);
+
+const {
+	title: { rendered: title },
+	content: { rendered: content },
+	acf: { subtitle },
+	featured_images: {
+		full: { url: fullUrl },
+		medium_large: { url: mlUrl, width: mlwidth, height: mlheight },
+	},
+} = data;
+---
+
+<Layout title={title} subTitle={subtitle} bgImage={fullUrl}>
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+		<Picture src={mlUrl} alt={`Imagen de ${title}`} width={mlwidth} height={mlheight} formats={["avif", "webp"]} />
+		<div class="text-xl mt-10 lg:mt-0" set:html={content} />
+	</div>
+	<ProductsMenu slot="after-main-content" />
+</Layout>
