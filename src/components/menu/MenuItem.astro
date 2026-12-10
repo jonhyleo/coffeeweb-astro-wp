@@ -1,0 +1,37 @@
+---
+import type { FeatureImages } from "@/types";
+import { formatPrice } from "@/utils";
+import { Picture } from "astro:assets";
+
+interface Props {
+	title: string;
+	description: string;
+	price: number;
+	image: FeatureImages;
+}
+
+const {
+	title,
+	image: {
+		medium: { url: imageUrl, width, height },
+		full: { url: fullUrl, width: fullWidth, height: fullHeight },
+	},
+	description,
+	price,
+} = Astro.props;
+---
+
+<li class="flex flex-col md:flex-row lg:justify-between gap-5 w-full md:items-center p-5">
+	<div class="flex-1 flex flex-col md:flex-row gap-5 items-center">
+		<div class="w-full md:w-40 lg:w-56 overflow-hidden">
+			<a href={fullUrl} data-pswp-width={fullWidth} data-pswp-height={fullHeight} target="_blank">
+				<Picture src={imageUrl} alt={`Imagen de ${title}`} width={width} height={height} formats={["avif", "webp"]} class="rounded w-full object-cover border-6 border-white" />
+			</a>
+		</div>
+		<div class="flex-1">
+			<h4 class="text-white font-bold text-2xl text-center md:text-left">{title}</h4>
+			<p class="text-coffee-400 text-lg text-center md:text-left">{description}</p>
+		</div>
+	</div>
+	<p class="text-4xl font-black text-white text-center md:text-left">{formatPrice(price)}</p>
+</li>

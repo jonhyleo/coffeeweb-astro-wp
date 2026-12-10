@@ -1,6 +1,31 @@
 ---
+import { MenuItemsSchema } from "@/types";
+import MenuItem from "./MenuItem.astro";
+
+const productURL = `${import.meta.env.API_URL}/products?product_categories=16`;
+const json = await fetch(productURL).then((res) => res.json());
+const data = MenuItemsSchema.parse(json);
 ---
 
 <div>
 	<h4 class="text-white font-black text-4xl uppercase text-center my-10">Cafe</h4>
+
+	<ul id="drinks" class="space-y-3">
+		{data.map(({ title: { rendered: title }, featured_images, acf: { description, price } }) => (
+			<MenuItem title={title} description={description} price={price} image={featured_images} />
+		))}
+	</ul>
 </div>
+
+<script>
+	import PhotoSwipeLightbox from "photoswipe/lightbox";
+	import "photoswipe/style.css";
+
+	const lightbox = new PhotoSwipeLightbox({
+		gallery: "#drinks",
+		children: "a",
+		pswpModule: () => import("photoswipe"),
+	});
+
+	lightbox.init();
+</script>

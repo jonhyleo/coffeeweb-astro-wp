@@ -75,5 +75,18 @@ export const PostSchema = BaseWPSchema.omit({
 
 export const PostsSchema = z.array(PostSchema);
 
+const MenuItemSchema = BaseWPSchema.pick({
+	title: true,
+	featured_images: true,
+}).extend({
+	acf: z.object({
+		description: z.string(),
+		price: z.coerce.number(),
+	}),
+});
+
+export const MenuItemsSchema = z.array(MenuItemSchema);
+
 export type Post = ReturnType<typeof PostSchema.parse>;
 export type Gallery = ReturnType<typeof gallerySchema.parse>;
+export type FeatureImages = ReturnType<typeof featuredImagesSchema.parse>;
