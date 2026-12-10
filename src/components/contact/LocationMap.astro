@@ -6,37 +6,73 @@ interface Props {
 }
 
 const {
-	location: {
-		lat,
-		lng,
-		zoom,
-		markers: [{ label }],
-	},
+	location: { lat, lng, zoom, markers },
 } = Astro.props;
 ---
 
-<div id="map" class="w-full h-96 rounded-lg z-0 order-1 lg:order-2" data-map-container data-lat={lat} data-lng={lng} data-zoom={zoom} data-label={label}></div>
-
+<div class="order-1 lg:order-2">
+	<h3 class="text-2xl text-center text-coffee-900 uppercase font-black my-5">Ubicaciones</h3>
+	<div id="map" class="w-full h-125 rounded-lg z-0"></div>
+	<location-data data-lat={lat} data-lng={lng} data-zoom={zoom} data-markers={JSON.stringify(markers)}></location-data>
+</div>
 <script>
-	import { initMap } from "@/utils/iniMap";
+	import L from "leaflet";
+	import "leaflet/dist/leaflet.css";
 
-	function setupMaps() {
-		const mapContainer = document.getElementById("map") as HTMLDivElement | null;
+	class LocationData extends HTMLElement {
+		private map?: L.Map;
 
-		// Prevent running if missing or already initialized
-		if (!mapContainer || mapContainer.dataset.initialized) return;
+		connectedCallback() {
+			if (this.map) return;
 
-		mapContainer.dataset.initialized = "true";
+			const lat = Number(this.dataset.lat);
+			const lng = Number(this.dataset.lng);
+			const zoom = Number(this.dataset.zoom);
+			const markers = JSON.parse(this.dataset.markers ?? "[]") as Array<{
+				lat: number;
+				lng: number;
+				label: string;
+			}>;
 
-		initMap({
-			containerId: mapContainer.id,
-			lat: Number(mapContainer.dataset.lat),
-			lng: Number(mapContainer.dataset.lng),
-			zoom: Number(mapContainer.dataset.zoom),
-			label: mapContainer.dataset.label,
-		});
+			if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(zoom)) {
+				return;
+			}
+
+			const mapContainer = this.previousElementSibling as HTMLElement | null;
+			if (!mapContainer) return;
+
+			const map = L.map(mapContainer).setView([lat, lng], zoom);
+			this.map = map;
+			L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+				attribution: "&copy; OpenStreetMap contributors",
+				maxZoom: 19,
+			}).addTo(map);
+
+			const markerLocations: L.LatLngExpression[] = [];
+
+			for (const marker of markers) {
+				if (!Number.isFinite(marker.lat) || !Number.isFinite(marker.lng)) continue;
+
+				markerLocations.push([marker.lat, marker.lng]);
+				L.marker([marker.lat, marker.lng]).addTo(map).bindPopup(marker.label);
+			}
+
+			if (markerLocations.length > 1) {
+				map.fitBounds(L.latLngBounds(markerLocations), { padding: [40, 40] });
+			} else if (markerLocations.length === 1) {
+				map.setView(markerLocations[0], zoom);
+			}
+
+			requestAnimationFrame(() => map.invalidateSize());
+		}
+
+		disconnectedCallback() {
+			this.map?.remove();
+			this.map = undefined;
+		}
 	}
 
-	setupMaps();
-	document.addEventListener("astro:page-load", setupMaps);
+	if (!customElements.get("location-data")) {
+		customElements.define("location-data", LocationData);
+	}
 </script>
