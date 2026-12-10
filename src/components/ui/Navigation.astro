@@ -8,14 +8,24 @@ const navigation = [
 	{ name: "Galería", href: "/galeria/" },
 	{ name: "Contacto", href: "/contacto/" },
 ];
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (href: string) => {
+	if (href === "/") return currentPath === "/";
+	return currentPath.startsWith(href);
+};
 ---
 
 <nav>
 	<ul class="flex flex-col lg:flex-row items-center flex-wrap gap-4">
-		{navigation.map((item) => (
+		{navigation.map(({ href, name }) => (
 			<li>
-				<a href={item.href} class="text-white hover:text-coffee-700 font-bold text-lg uppercase">
-					{item.name}
+				<a
+					href={href}
+					class={`font-bold text-lg uppercase ${isActive(href) ? "text-coffee-400 underline underline-offset-8 decoration-2 decoration-white" : "text-white hover:text-coffee-600"}`}
+				>
+					{name}
 				</a>
 			</li>
 		))}
