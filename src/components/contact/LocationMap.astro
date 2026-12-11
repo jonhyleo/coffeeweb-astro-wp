@@ -1,5 +1,6 @@
 ---
 import type { Location } from "@/types";
+import "leaflet/dist/leaflet.css";
 
 interface Props {
 	location: Location;
@@ -17,7 +18,6 @@ const {
 </div>
 <script>
 	import L from "leaflet";
-	import "leaflet/dist/leaflet.css";
 
 	class LocationData extends HTMLElement {
 		private map?: L.Map;
