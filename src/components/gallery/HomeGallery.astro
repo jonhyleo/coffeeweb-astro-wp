@@ -1,0 +1,19 @@
+---
+import { GalleryPageSchema } from "@/types";
+import GalleryGrid from "@components/gallery/GalleryGrid.astro";
+
+const pageURL = `${import.meta.env.API_URL}/pages?slug=galeria`;
+const json = await fetch(pageURL).then((res) => res.json());
+const data = GalleryPageSchema.parse(json[0]);
+
+const { gallery } = data;
+---
+
+<section class="bg-white">
+	<h2 class="text-coffee-400 text-center font-black text-lg uppercase mb-10">
+		Vive la
+		<span class="text-coffee-900 text-4xl block">experiencia</span>
+	</h2>
+
+	<GalleryGrid gallery={gallery} />
+</section>

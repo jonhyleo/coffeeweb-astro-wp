@@ -1,19 +1,21 @@
 ---
-import CategoryIconLabel from "@components/ui/CategoryIconLabel.astro";
 import Layout from "@layouts/Layout.astro";
+import CategoryIconLabel from "@components/ui/CategoryIconLabel.astro";
+import HomeGallery from "@components/gallery/HomeGallery.astro";
+
 import bg from "@assets/bg/coffee_store.jpg";
 ---
 
 <Layout title="Inicio" subTitle="Disfruta una deliciosa taza de cafe" bgImage={bg.src}>
-	<h2 class="text-center font-black text-lg text-coffee-400 uppercase after:coffee-icon">
+	<h2 class="text-center font-black text-lg text-coffee-400 uppercase">
 		Conoce mas
 		<span class="block text-4xl text-coffee-900">Sobre nosotros</span>
 	</h2>
-	<p class="text-center text-lg mt-10">
+	<p class="text-center text-lg mt-10 text-pretty">
 		Desde 1939, nuestra cafetería ha sido un rincón acogedor donde el buen café y la comida hecha con cariño son protagonistas. Aquí no solo vienes a disfrutar de una bebida:
 		vienes a saborear el resultado de décadas de dedicación, recetas caseras y una selección cuidadosa de ingredientes frescos y de calidad.
 	</p>
-	<p class="text-center text-lg mt-10">
+	<p class="text-center text-lg mt-10 text-pretty">
 		En cada plato y en cada taza encontrarás el equilibrio perfecto entre tradición y sabor. Desde nuestro café artesanal hasta nuestros desayunos, almuerzos y repostería, todo
 		está preparado con productos naturales, sin atajos ni artificios.
 	</p>
@@ -23,4 +25,8 @@ import bg from "@assets/bg/coffee_store.jpg";
 		<CategoryIconLabel icon="icon_dessert.svg" text="Postres" />
 		<CategoryIconLabel icon="icon_tea.svg" text="Te" />
 	</div>
+
+	<hr class="border-amber-600 max-w-3xl mx-auto my-20" />
+
+	<HomeGallery />
 </Layout>
