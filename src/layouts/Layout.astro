@@ -28,11 +28,16 @@ const { title, bgImage, subTitle } = Astro.props as Props;
 		<ClientRouter />
 	</head>
 	<body class="bg-coffee-100">
-		<Header bgImage={bgImage ?? ""} subTitle={subTitle ?? ""} />
+		<Header bgImage={bgImage ?? ""} subTitle={subTitle ?? ""} transition:animate={fade({ duration: ".5s" })} />
 
 		<slot name="before-main-content" />
 
-		<main class="bg-white p-10 lg:p-20 container mx-auto lg:-mt-20 relative">
+		<main
+			class="bg-white p-10 lg:p-20 container mx-auto lg:-mt-20 relative"
+			transition:animate={slide({
+				duration: ".65s",
+			})}
+		>
 			<h2 class="text-coffee-900 text-4xl font-black text-center pb-10 uppercase after:coffee-icon">{title}</h2>
 			<slot />
 		</main>
